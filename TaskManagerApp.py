@@ -6,13 +6,15 @@ sg.theme("Black")
 clock=sg.Text("",key="clock")
 label=sg.Text("Type in to do")
 input=sg.InputText(tooltip="Enter Todo",key="todo")
-add_button=sg.Button("Add")
+add_button=sg.Button(size=10,image_source="add.png",mouseover_colors="LightBlue2",
+                     tooltip="Add todo",key="Add")
 list_box=sg.Listbox(values=functions.get_todos(), 
                     key="todos", 
                     enable_events=True,
                     size=[45,10])
 edit_button=sg.Button("Edit")
-complete_button=sg.Button("Complete")
+complete_button=sg.Button(size=10,image_source="complete.png",mouseover_colors="LightBlue2",
+                     tooltip="todos_to_complete",key="Complete")
 exit_button=sg.Button("Exit")
 
 window=sg.Window("My to do App",
@@ -23,6 +25,9 @@ window=sg.Window("My to do App",
 
 while True:
     event,values=window.read(timeout=1000)
+    if event == sg.WINDOW_CLOSED or event == "Exit":
+        break
+    
     window["clock"].update(value=time.strftime("%b %d,%Y  %H:%M:%S"))
     print(1, event)
     print(2, values)
@@ -59,7 +64,7 @@ while True:
             break
         case "todos":
             window["todo"].update(value=values["todos"][0])
-        case sg.WIN_CLOSED:
+        case sg.WINDOW_CLOSED:
             break   
         
 window.close()
